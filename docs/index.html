@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NABNP: Learning-Free Point Cloud Denoising | Paper and Python code</title>
+<meta name="description" content="NABNP removes noise from 3D point clouds and keeps sharp features, with no training data. Open access article, Python code and benchmark. Applied Sciences 2026, 16(13), 6635.">
+<meta name="citation_title" content="A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising">
+<meta name="citation_author" content="Janowski, Artur">
+<meta name="citation_author_institution" content="University of Warmia and Mazury in Olsztyn">
+<meta name="citation_author_orcid" content="https://orcid.org/0000-0002-5535-408X">
+<meta name="citation_author" content="Karkınlı, Ahmet Emin">
+<meta name="citation_author_institution" content="Niğde Ömer Halisdemir University">
+<meta name="citation_author_orcid" content="https://orcid.org/0000-0001-7216-6251">
+<meta name="citation_author" content="Hüsrevoğlu, Mustafa">
+<meta name="citation_author_institution" content="Niğde Ömer Halisdemir University">
+<meta name="citation_author_orcid" content="https://orcid.org/0000-0003-1324-9617">
+<meta name="citation_author" content="Taşkanat, Talha">
+<meta name="citation_author_institution" content="Erciyes University">
+<meta name="citation_author_orcid" content="https://orcid.org/0000-0001-6273-9298">
+<meta name="citation_author" content="Kesikoğlu, Abdüsselam">
+<meta name="citation_author_institution" content="Kayseri University">
+<meta name="citation_author_orcid" content="https://orcid.org/0000-0003-4976-0791">
+<meta name="citation_publication_date" content="2026/07/02">
+<meta name="citation_journal_title" content="Applied Sciences">
+<meta name="citation_volume" content="16">
+<meta name="citation_issue" content="13">
+<meta name="citation_firstpage" content="6635">
+<meta name="citation_issn" content="2076-3417">
+<meta name="citation_doi" content="10.3390/app16136635">
+<meta name="citation_publisher" content="MDPI">
+<meta name="citation_language" content="en">
+<meta name="citation_pdf_url" content="https://www.mdpi.com/2076-3417/16/13/6635/pdf">
+<link rel="canonical" href="https://aekarkinli.github.io/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising">
+<meta property="og:description" content="NABNP removes noise from 3D point clouds and keeps sharp features, with no training data. Open access article, Python code and benchmark. Applied Sciences 2026, 16(13), 6635.">
+<meta property="og:url" content="https://aekarkinli.github.io/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/">
+<meta property="og:image" content="https://aekarkinli.github.io/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/social_preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ScholarlyArticle",
+   "@id": "https://doi.org/10.3390/app16136635",
+   "headline": "A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising",
+   "name": "A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising",
+   "author": [
+    {
+     "@type": "Person",
+     "@id": "https://orcid.org/0000-0002-5535-408X",
+     "givenName": "Artur",
+     "familyName": "Janowski",
+     "name": "Artur Janowski",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "University of Warmia and Mazury in Olsztyn"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://orcid.org/0000-0001-7216-6251",
+     "givenName": "Ahmet Emin",
+     "familyName": "Karkınlı",
+     "name": "Ahmet Emin Karkınlı",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "Niğde Ömer Halisdemir University"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://orcid.org/0000-0003-1324-9617",
+     "givenName": "Mustafa",
+     "familyName": "Hüsrevoğlu",
+     "name": "Mustafa Hüsrevoğlu",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "Niğde Ömer Halisdemir University"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://orcid.org/0000-0001-6273-9298",
+     "givenName": "Talha",
+     "familyName": "Taşkanat",
+     "name": "Talha Taşkanat",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "Erciyes University"
+     }
+    },
+    {
+     "@type": "Person",
+     "@id": "https://orcid.org/0000-0003-4976-0791",
+     "givenName": "Abdüsselam",
+     "familyName": "Kesikoğlu",
+     "name": "Abdüsselam Kesikoğlu",
+     "affiliation": {
+      "@type": "Organization",
+      "name": "Kayseri University"
+     }
+    }
+   ],
+   "datePublished": "2026-07-02",
+   "abstract": "Point cloud denoising is a fundamental preprocessing task in 3D vision and geometry processing, where the main challenge is to suppress corruption while preserving sharp features, thin structures, and local surface fidelity. Classical geometric filters are computationally efficient and interpretable, but they commonly rely on fixed local supports or globally selected parameters, which limits their effectiveness under spatially heterogeneous corruption. More adaptive non-local and learning-based approaches can improve robustness, yet they often introduce higher computational complexity, stronger modeling assumptions, or substantial training-data dependency. In this work, we propose Noise-Adaptive Bilateral Normal Projection (NABNP), a learning-free point cloud denoising framework that introduces explicit patch-wise adaptation to local corruption conditions. NABNP estimates a robust dimensionless local noise level from point-to-plane residuals and uses this quantity to adapt the angular bandwidth of bilateral normal refinement, the balance between weighted local averaging and normal projection, and the magnitude of the positional update. This design enables conservative smoothing in locally reliable neighborhoods while applying stronger geometric correction in more severely corrupted regions. We evaluate NABNP on standard benchmark models under 13 stress scenarios covering additive Gaussian noise, outlier contamination, sparsity, and rotation perturbation, resulting in 650 trials per method. The experimental results show that NABNP provides strong aggregate behavior among the evaluated learning-free baselines, particularly under low-to-medium corruption, sparsity, and rotation perturbations, while its advantage becomes less pronounced under the most severe noise and outlier settings. The method remains training-free and interpretable, with a moderate computational cost associated with repeated neighborhood analysis and covariance-based local updates.",
+   "keywords": "point cloud denoising, feature-preserving filtering, bilateral normal refinement, normal projection, local noise estimation, learning-free geometry processing",
+   "inLanguage": "en",
+   "isAccessibleForFree": true,
+   "license": "https://creativecommons.org/licenses/by/4.0/",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": "10.3390/app16136635"
+   },
+   "url": "https://doi.org/10.3390/app16136635",
+   "sameAs": "https://www.mdpi.com/2076-3417/16/13/6635",
+   "pagination": "6635",
+   "publisher": {
+    "@type": "Organization",
+    "name": "MDPI"
+   },
+   "isPartOf": {
+    "@type": "PublicationIssue",
+    "issueNumber": "13",
+    "isPartOf": {
+     "@type": "PublicationVolume",
+     "volumeNumber": "16",
+     "isPartOf": {
+      "@type": "Periodical",
+      "name": "Applied Sciences",
+      "issn": "2076-3417"
+     }
+    }
+   }
+  },
+  {
+   "@type": "SoftwareSourceCode",
+   "name": "NABNP: Noise-Adaptive Bilateral Normal Projection for Point Cloud Denoising",
+   "codeRepository": "https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising",
+   "programmingLanguage": "Python",
+   "author": [
+    {
+     "@id": "https://orcid.org/0000-0002-5535-408X"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-7216-6251"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-1324-9617"
+    },
+    {
+     "@id": "https://orcid.org/0000-0001-6273-9298"
+    },
+    {
+     "@id": "https://orcid.org/0000-0003-4976-0791"
+    }
+   ],
+   "license": "https://spdx.org/licenses/MIT.html",
+   "citation": {
+    "@id": "https://doi.org/10.3390/app16136635"
+   }
+  }
+ ]
+}
+</script>
+<style>
+body{margin:0;font:17px/1.6 system-ui,"Segoe UI",sans-serif;color:#1d2730;background:#fff}
+main{max-width:860px;margin:auto;padding:40px 20px 64px}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;color:#12324a;margin:0 0 12px}
+h2{color:#12324a;margin:40px 0 8px} a{color:#0b5cad} img{max-width:100%;height:auto;border:1px solid #d5dde3}
+.links a{display:inline-block;margin:0 8px 8px 0;padding:8px 16px;border:1px solid #12324a;border-radius:6px;text-decoration:none;color:#12324a}
+.links a:first-child{background:#12324a;color:#fff}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%} th,td{padding:8px;border-bottom:1px solid #d5dde3;text-align:center} th:first-child,td:first-child{text-align:left}
+pre{background:#f3f6f8;padding:16px;overflow-x:auto;font-size:14px;line-height:1.5} .wrap{white-space:pre-wrap}
+</style>
+</head>
+<body><main>
+<h1>A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising</h1>
+<p><a href="https://orcid.org/0000-0002-5535-408X">Artur Janowski</a>, <a href="https://orcid.org/0000-0001-7216-6251">Ahmet Emin Karkınlı</a>, <a href="https://orcid.org/0000-0003-1324-9617">Mustafa Hüsrevoğlu</a>, <a href="https://orcid.org/0000-0001-6273-9298">Talha Taşkanat</a>, <a href="https://orcid.org/0000-0003-4976-0791">Abdüsselam Kesikoğlu</a><br>
+<em>Applied Sciences</em> 2026, 16(13), 6635. Published 2 July 2026.<br>
+DOI: <a href="https://doi.org/10.3390/app16136635">10.3390/app16136635</a></p>
+<p class="links"><a href="https://doi.org/10.3390/app16136635">Read the article</a><a href="https://www.mdpi.com/2076-3417/16/13/6635/pdf">PDF</a><a href="https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising">Code and data</a><a href="#cite">Cite</a></p>
+<img src="social_preview.png" width="1280" height="640" alt="Noisy Bunny point cloud, the NABNP result and the clean reference">
+<h2>Abstract</h2>
+<p>Point cloud denoising is a fundamental preprocessing task in 3D vision and geometry processing, where the main challenge is to suppress corruption while preserving sharp features, thin structures, and local surface fidelity. Classical geometric filters are computationally efficient and interpretable, but they commonly rely on fixed local supports or globally selected parameters, which limits their effectiveness under spatially heterogeneous corruption. More adaptive non-local and learning-based approaches can improve robustness, yet they often introduce higher computational complexity, stronger modeling assumptions, or substantial training-data dependency. In this work, we propose Noise-Adaptive Bilateral Normal Projection (NABNP), a learning-free point cloud denoising framework that introduces explicit patch-wise adaptation to local corruption conditions. NABNP estimates a robust dimensionless local noise level from point-to-plane residuals and uses this quantity to adapt the angular bandwidth of bilateral normal refinement, the balance between weighted local averaging and normal projection, and the magnitude of the positional update. This design enables conservative smoothing in locally reliable neighborhoods while applying stronger geometric correction in more severely corrupted regions. We evaluate NABNP on standard benchmark models under 13 stress scenarios covering additive Gaussian noise, outlier contamination, sparsity, and rotation perturbation, resulting in 650 trials per method. The experimental results show that NABNP provides strong aggregate behavior among the evaluated learning-free baselines, particularly under low-to-medium corruption, sparsity, and rotation perturbations, while its advantage becomes less pronounced under the most severe noise and outlier settings. The method remains training-free and interpretable, with a moderate computational cost associated with repeated neighborhood analysis and covariance-based local updates.</p>
+<h2>Wins over 65 scenario and model combinations</h2>
+<div class="scroll"><table>
+<tr><th>Metric</th><th>LMF</th><th>LMedF</th><th>NBF</th><th>WLOP</th><th>NABNP</th></tr>
+<tr><td>Mean squared error</td><td>11</td><td>11</td><td>0</td><td>0</td><td><b>43</b></td></tr>
+<tr><td>Chamfer distance</td><td>12</td><td>9</td><td>0</td><td>0</td><td><b>44</b></td></tr>
+<tr><td>HD95</td><td>2</td><td>6</td><td>0</td><td>0</td><td><b>57</b></td></tr>
+</table></div>
+<p>The advantage fades under the strongest noise and at 10% outliers. See the <a href="https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising#key-results">full results</a>.</p>
+<h2 id="cite">How to cite</h2>
+<pre class="wrap">Janowski, A., Karkınlı, A. E., Hüsrevoğlu, M., Taşkanat, T., &amp; Kesikoğlu, A. (2026). A learning-free noise-adaptive framework for feature-preserving point cloud denoising. Applied Sciences, 16(13), 6635. https://doi.org/10.3390/app16136635</pre>
+<pre>@article{Janowski2026NABNP,
+  author    = {Janowski, Artur and Kark{\i}nl{\i}, Ahmet Emin and H{\&quot;u}srevo{\u{g}}lu, Mustafa and Ta{\c{s}}kanat, Talha and Kesiko{\u{g}}lu, Abd{\&quot;u}sselam},
+  title     = {A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising},
+  journal   = {Applied Sciences},
+  year      = {2026},
+  volume    = {16},
+  number    = {13},
+  pages     = {6635},
+  publisher = {MDPI},
+  issn      = {2076-3417},
+  doi       = {10.3390/app16136635},
+  url       = {https://doi.org/10.3390/app16136635}
+}
+</pre>
+<p>Other formats: <a href="https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/tree/main/citation">RIS, EndNote and CSL-JSON</a>, or <a href="https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising#how-to-cite">IEEE, MLA, Chicago, Harvard and Vancouver</a>.</p>
+<p>Article and figures: © 2026 by the authors, licensee MDPI, Basel, Switzerland, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The image was made with the code in this repository.</p>
+</main></body></html>

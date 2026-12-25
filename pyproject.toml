@@ -14,5 +14,9 @@ dependencies = [
     "pandas>=1.5",
 ]
 
+[project.urls]
+Article = "https://doi.org/10.3390/app16136635"
+Repository = "https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising"
+
 [tool.setuptools.packages.find]
 where = ["src"]

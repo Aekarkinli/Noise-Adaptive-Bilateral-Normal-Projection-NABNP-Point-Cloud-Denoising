@@ -1,0 +1,20 @@
+# NABNP: Noise-Adaptive Bilateral Normal Projection for Point Cloud Denoising
+
+> Official Python implementation of NABNP, a learning-free point cloud denoising method that preserves sharp features and adapts to the local noise level. It needs no training data and no GPU. Published in a peer-reviewed, open access article.
+
+Citation: Janowski, A., Karkınlı, A. E., Hüsrevoğlu, M., Taşkanat, T., & Kesikoğlu, A. (2026). A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising. Applied Sciences, 16(13), 6635. https://doi.org/10.3390/app16136635
+
+Main results (5 models, 13 scenarios, 10 seeds, 650 trials per method, compared with LMF, LMedF, NBF and WLOP):
+
+- NABNP had the lowest Chamfer distance in 44 and the lowest HD95 in 57 of 65 scenario and model combinations
+- It works best at low to medium noise, with outliers up to 5%, and on sparse or rotated data
+- Its advantage fades under the strongest noise and at 10% outliers
+- In eight full-resolution cases the trained network Pointfilter was more accurate on average (CD 0.001205 against 0.001348) but slower (504.53 s against 4.64 s)
+
+## Links
+
+- [Article](https://doi.org/10.3390/app16136635): version of record, CC BY 4.0
+- [README](https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/blob/main/README.md): results, setup and citation formats
+- [Core algorithm](https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/blob/main/src/nabnp/algorithm.py): NumPy and SciPy implementation
+- [BibTeX](https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/blob/main/citation/janowski2026.bib): citation record
+- [License](https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising/blob/main/LICENSE): MIT

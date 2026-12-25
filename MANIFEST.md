@@ -8,6 +8,7 @@ Included:
 - Deterministic benchmark scenario generator.
 - Learning-free comparison baselines.
 - Five clean PCPNet benchmark PLY files used by the experiments.
+- Published article, its figures and citation files.
 
 Excluded:
 
@@ -16,9 +17,3 @@ Excluded:
 - Large generated scenario caches and intermediate PLY outputs. They are
   reproducible from the included clean point clouds and scripts.
 - Precomputed metric/result tables.
-
-Recommended GitHub upload root:
-
-```text
-github/
-```
