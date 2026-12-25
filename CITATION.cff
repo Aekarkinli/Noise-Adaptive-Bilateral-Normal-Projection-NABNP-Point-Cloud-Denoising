@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this code or the results, please cite the article below."
+type: software
+title: "NABNP: Noise-Adaptive Bilateral Normal Projection for Point Cloud Denoising"
+abstract: "Python implementation of NABNP, a learning-free, feature-preserving point cloud denoising method that adapts to the local noise level, with baselines and a reproducible benchmark."
+authors:
+  - family-names: "Janowski"
+    given-names: "Artur"
+    orcid: "https://orcid.org/0000-0002-5535-408X"
+    affiliation: "University of Warmia and Mazury in Olsztyn"
+  - family-names: "Karkınlı"
+    given-names: "Ahmet Emin"
+    orcid: "https://orcid.org/0000-0001-7216-6251"
+    affiliation: "Niğde Ömer Halisdemir University"
+  - family-names: "Hüsrevoğlu"
+    given-names: "Mustafa"
+    orcid: "https://orcid.org/0000-0003-1324-9617"
+    affiliation: "Niğde Ömer Halisdemir University"
+  - family-names: "Taşkanat"
+    given-names: "Talha"
+    orcid: "https://orcid.org/0000-0001-6273-9298"
+    affiliation: "Erciyes University"
+  - family-names: "Kesikoğlu"
+    given-names: "Abdüsselam"
+    orcid: "https://orcid.org/0000-0003-4976-0791"
+    affiliation: "Kayseri University"
+repository-code: "https://github.com/Aekarkinli/Noise-Adaptive-Bilateral-Normal-Projection-NABNP-Point-Cloud-Denoising"
+license: MIT
+version: "1.0.0"
+keywords:
+  - "point cloud denoising"
+  - "feature-preserving filtering"
+  - "bilateral normal refinement"
+  - "normal projection"
+  - "local noise estimation"
+  - "learning-free geometry processing"
+preferred-citation:
+  type: article
+  title: "A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising"
+  authors:
+    - family-names: "Janowski"
+      given-names: "Artur"
+      orcid: "https://orcid.org/0000-0002-5535-408X"
+      affiliation: "University of Warmia and Mazury in Olsztyn"
+    - family-names: "Karkınlı"
+      given-names: "Ahmet Emin"
+      orcid: "https://orcid.org/0000-0001-7216-6251"
+      affiliation: "Niğde Ömer Halisdemir University"
+    - family-names: "Hüsrevoğlu"
+      given-names: "Mustafa"
+      orcid: "https://orcid.org/0000-0003-1324-9617"
+      affiliation: "Niğde Ömer Halisdemir University"
+    - family-names: "Taşkanat"
+      given-names: "Talha"
+      orcid: "https://orcid.org/0000-0001-6273-9298"
+      affiliation: "Erciyes University"
+    - family-names: "Kesikoğlu"
+      given-names: "Abdüsselam"
+      orcid: "https://orcid.org/0000-0003-4976-0791"
+      affiliation: "Kayseri University"
+  journal: "Applied Sciences"
+  volume: 16
+  issue: "13"
+  start: "6635"
+  year: 2026
+  month: 7
+  date-published: "2026-07-02"
+  issn: "2076-3417"
+  doi: "10.3390/app16136635"
+  url: "https://doi.org/10.3390/app16136635"
+  publisher:
+    name: "MDPI"
+  license: CC-BY-4.0

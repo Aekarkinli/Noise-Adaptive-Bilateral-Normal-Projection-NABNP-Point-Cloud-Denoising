@@ -1,0 +1,48 @@
+[
+  {
+    "id": "Janowski2026NABNP",
+    "type": "article-journal",
+    "title": "A Learning-Free Noise-Adaptive Framework for Feature-Preserving Point Cloud Denoising",
+    "container-title": "Applied Sciences",
+    "container-title-short": "Appl. Sci.",
+    "volume": "16",
+    "issue": "13",
+    "page": "6635",
+    "publisher": "MDPI",
+    "ISSN": "2076-3417",
+    "DOI": "10.3390/app16136635",
+    "URL": "https://doi.org/10.3390/app16136635",
+    "language": "en",
+    "issued": {
+      "date-parts": [
+        [
+          2026,
+          7,
+          2
+        ]
+      ]
+    },
+    "author": [
+      {
+        "family": "Janowski",
+        "given": "Artur"
+      },
+      {
+        "family": "Karkınlı",
+        "given": "Ahmet Emin"
+      },
+      {
+        "family": "Hüsrevoğlu",
+        "given": "Mustafa"
+      },
+      {
+        "family": "Taşkanat",
+        "given": "Talha"
+      },
+      {
+        "family": "Kesikoğlu",
+        "given": "Abdüsselam"
+      }
+    ]
+  }
+]

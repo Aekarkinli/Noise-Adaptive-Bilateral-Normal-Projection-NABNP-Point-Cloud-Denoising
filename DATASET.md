@@ -22,5 +22,10 @@ Protocol:
 - Rotation: random two-axis rotation with Gaussian noise `sigma=0.01`.
 - Seeds: 1 to 10 for each model and scenario.
 
-Please keep the original PCPNet dataset citation when using or redistributing
-these benchmark models.
+Source: [PCPNet](https://github.com/paulguerrero/pcpnet), license in
+`data/pcpnet_clean/LICENSE-PCPNet.txt`. Please keep the original citation when using
+or redistributing these benchmark models:
+
+> Guerrero, P.; Kleiman, Y.; Ovsjanikov, M.; Mitra, N.J. PCPNet: Learning Local Shape
+> Properties from Raw Point Clouds. *Computer Graphics Forum* 2018, 37, 75-85.
+> https://doi.org/10.1111/cgf.13343
